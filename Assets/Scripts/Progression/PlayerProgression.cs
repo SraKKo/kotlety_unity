@@ -8,7 +8,10 @@ public class PlayerProgression : MonoBehaviour {
   RewardKill(position,ranged?15:10,ranged?8:5);
  }
  public void RewardKill(Vector3 position,int xp,int points){
-  PointPickup.Spawn(position,points);
+  var buffs=GetComponent<PlayerStageBuffs>();
+  // Lock the economy bonus when the enemy dies, not when the drop is collected.
+  int reward=Mathf.Max(0,Mathf.RoundToInt(points*(buffs?buffs.PointMultiplier:1)));
+  PointPickup.Spawn(position,reward);
   if(State.RecordKill(xp)==0)return;
   LevelNoticePending=true;
  }

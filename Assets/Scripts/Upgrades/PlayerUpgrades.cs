@@ -5,7 +5,9 @@ namespace RetyKotlety {
 public class PlayerUpgrades : MonoBehaviour {
  readonly Dictionary<string,int> acquired=new Dictionary<string,int>();
  float damageBonus,areaBonus,dotBonus,distinctBonus,journeyBonus,airborneBonus;
- public CombatBonuses Bonuses=>new CombatBonuses(damageBonus,areaBonus,dotBonus,distinctBonus,journeyBonus,airborneBonus);
+ public CombatBonuses Bonuses=>new CombatBonuses((1+damageBonus)*(StageBuffs?StageBuffs.DamageMultiplier:1)-1,areaBonus,dotBonus,distinctBonus,journeyBonus,airborneBonus);
+ PlayerStageBuffs stageBuffs;
+ PlayerStageBuffs StageBuffs=>stageBuffs?stageBuffs:stageBuffs=GetComponent<PlayerStageBuffs>();
  public int PanBowlingStacks {get;private set;}
  public bool GreasySlide {get;private set;}
  public bool DashHaste {get;private set;}
@@ -15,7 +17,7 @@ public class PlayerUpgrades : MonoBehaviour {
  public float ProjectileSpeedMultiplier {get;private set;}=1;
  public float BaseAttackRate {get;private set;}=1;
  public float DashSpeedMultiplier=>DashHaste&&Time.time<dashHasteUntil?1.35f:1;
- public float AttackSpeedMultiplier=>BaseAttackRate*DashSpeedMultiplier;
+ public float AttackSpeedMultiplier=>BaseAttackRate*DashSpeedMultiplier*(StageBuffs?StageBuffs.AttackSpeedMultiplier:1);
  public static float ShotSpeedFor(GameObject owner){
   return owner && owner.TryGetComponent<PlayerUpgrades>(out var upgrades) ? upgrades.ProjectileSpeedMultiplier : 1;
  }

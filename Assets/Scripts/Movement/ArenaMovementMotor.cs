@@ -10,6 +10,8 @@ public struct ArenaMoveContact {
 public sealed class ArenaMovementMotor {
  readonly MovementTuning tuning;
  public Vector3 velocity;
+ public float MoveSpeedMultiplier {get;set;}=1;
+ public float JumpMultiplier {get;set;}=1;
  public float stamina {get;private set;}
  public bool Sliding {get;private set;}public bool Slamming {get;private set;}
  public bool Dashing=>dashRemaining>0;
@@ -24,6 +26,7 @@ public sealed class ArenaMovementMotor {
  public void ClearJumpBuffer(){jumpRemaining=0;}
  public void Step(ArenaMoveInput input,ArenaMoveContact contact,float dt){
   Jumped=false;DashStarted=false;SlamLanded=false;if(dt<=0)return;
+  float runSpeed=tuning.runSpeed*Mathf.Clamp(MoveSpeedMultiplier,.1f,3),jumpSpeed=tuning.jumpSpeed*Mathf.Clamp(JumpMultiplier,.1f,3);
   wallCooldown=Mathf.Max(0,wallCooldown-dt);steerLock=Mathf.Max(0,steerLock-dt);regenDelay=Mathf.Max(0,regenDelay-dt);bounceRemaining=Mathf.Max(0,bounceRemaining-dt);sinceJump+=dt;
   jumpRemaining=input.jump?tuning.jumpBuffer:Mathf.Max(0,jumpRemaining-dt);
   coyote=contact.grounded?tuning.coyoteTime:Mathf.Max(0,coyote-dt);
@@ -45,9 +48,9 @@ public sealed class ArenaMovementMotor {
    bool floorJump=coyote>0;
    bool wallJump=!floorJump&&contact.wall&&wallCooldown<=0&&WallJumpsRemaining>0;
    if(floorJump||wallJump){
-    if(wallJump){var jump=MovementMath.WallJump(new Vector3(horizontal.x,0,horizontal.z),contact.wallNormal,tuning.wallOutwardSpeed,tuning.jumpSpeed,tuning.wallTangentSpeed);horizontal=new Vector3(jump.x,0,jump.z);velocity.y=jump.y;WallJumpsRemaining--;wallCooldown=tuning.wallCooldown;steerLock=tuning.wallSteerLock;}
-    else {velocity.y=bounceRemaining>0?bounceSpeed:tuning.jumpSpeed;
-     if(Dashing){if(stamina>=1){stamina-=1;horizontal=dashDirection*tuning.dashSpeed;}else horizontal=Vector3.ClampMagnitude(horizontal,tuning.runSpeed);dashRemaining=0;}
+    if(wallJump){var jump=MovementMath.WallJump(new Vector3(horizontal.x,0,horizontal.z),contact.wallNormal,tuning.wallOutwardSpeed,jumpSpeed,tuning.wallTangentSpeed);horizontal=new Vector3(jump.x,0,jump.z);velocity.y=jump.y;WallJumpsRemaining--;wallCooldown=tuning.wallCooldown;steerLock=tuning.wallSteerLock;}
+    else {velocity.y=bounceRemaining>0?bounceSpeed*JumpMultiplier:jumpSpeed;
+     if(Dashing){if(stamina>=1){stamina-=1;horizontal=dashDirection*tuning.dashSpeed;}else horizontal=Vector3.ClampMagnitude(horizontal,runSpeed);dashRemaining=0;}
     }
     Slamming=false;Jumped=true;jumpRemaining=0;coyote=0;bounceRemaining=0;sinceJump=0;
    }
@@ -68,7 +71,7 @@ public sealed class ArenaMovementMotor {
      float limit=tuning.slideTurnRate*Mathf.Rad2Deg*dt;
      horizontal=Quaternion.AngleAxis(Mathf.Clamp(turn,-limit,limit),Vector3.up)*horizontal;
     }
-   }else if(steerLock<=0){horizontal=MovementMath.ArenaHorizontal(horizontal,wish,tuning.runSpeed,grounded?tuning.groundAcceleration:tuning.airAcceleration,grounded?tuning.groundBraking:tuning.airFriction,grounded,dt);}
+   }else if(steerLock<=0){horizontal=MovementMath.ArenaHorizontal(horizontal,wish,runSpeed,grounded?tuning.groundAcceleration:tuning.airAcceleration,grounded?tuning.groundBraking:tuning.airFriction,grounded,dt);}
    velocity.y=Mathf.Max(-tuning.terminalSpeed,velocity.y-tuning.gravity*dt);
    if(Sliding&&grounded&&contact.groundNormal.y>.1f)velocity.y=-(horizontal.x*contact.groundNormal.x+horizontal.z*contact.groundNormal.z)/contact.groundNormal.y-2;
    if(!grounded&&contact.wall&&velocity.y<0&&Vector3.Dot(wish,contact.wallNormal)<-.2f){wallWeight+=dt;velocity.y=Mathf.Max(velocity.y,-tuning.wallFallSpeed-wallWeight*12);}

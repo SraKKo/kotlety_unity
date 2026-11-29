@@ -1,0 +1,15 @@
+PASS Outline resource shader supported
+PASS Hull remains enabled with Enemy disabled / Melee
+PASS Hull inventory is stable / Melee
+PASS Original skinned mesh and bones retained / Melee
+PASS Hull remains enabled with Enemy disabled / Ranged
+PASS Hull inventory is stable / Ranged
+PASS Hull remains enabled with Enemy disabled / MrPiggy
+PASS Hull inventory is stable / MrPiggy
+PASS Original skinned mesh and bones retained / MrPiggy
+PASS Native GPU render adds visible outline pixels: 6717
+PASS Outline shader compiles without errors on D3D11
+PASS Source material is unchanged / body
+PASS Source material is unchanged / Cube
+PASS Source material is unchanged / bodypig
+PASS Opaque wall fully occludes enemy outlines (no x-ray)

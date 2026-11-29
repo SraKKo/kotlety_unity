@@ -13,6 +13,10 @@ public sealed class RunProgression {
   while(Experience>=ExperienceRequired){Experience-=ExperienceRequired;Level++;gained++;}
   return gained;
  }
+ public void Restore(int level,int experience,int points,int kills){
+  Level=Math.Max(1,level);Experience=Math.Max(0,experience);Points=Math.Max(0,points);Kills=Math.Max(0,kills);
+
+ }
  public int RecordKill(bool ranged)=>RecordKill(ranged?15:10);
  public int RecordKill(int xp){Kills++;return AddExperience(xp);}
  public void AddPoints(int amount){if(amount>0)Points=(int)Math.Min(int.MaxValue,(long)Points+amount);}

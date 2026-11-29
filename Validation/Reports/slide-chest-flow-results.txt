@@ -1,0 +1,53 @@
+PASS Synthetic test stage has real navigation and floor collision
+PASS Real motor slide locally excludes enemy contacts
+PASS Slide crosses an enemy capsule while retaining momentum
+PASS Slide preserves pre-existing controller layer exclusions
+PASS Enemy collider remains hittable by attack and hook raycasts during slide
+PASS Another character still collides with enemies during the player's slide
+PASS Slide remains blocked by world walls after passing through enemies
+PASS World wall still removes blocked slide momentum
+PASS Releasing slide restores walking collision with enemy capsules
+PASS Disabling the player immediately restores enemy collision
+PASS Disabled player controller no longer passes through enemies
+PASS Re-enabling or script reload starts with restored collision state
+PASS Pausing mid-slide keeps its local collision state until movement resumes
+PASS Resuming and ending slide restores enemy collision
+PASS An enemy layer exclusion present before sliding is preserved on restore
+PASS Destroying the movement component restores its surviving controller
+PASS No global player/enemy layer collision setting is changed
+PASS Slide physics suite passed
+PASS Stage starts with two reachable chests before the first wave
+PASS Initial chest is unopened and has possible loot
+PASS Initial chest is reachable over navigation
+PASS Spawned chest body is outside world geometry
+PASS Initial chest is unopened and has possible loot
+PASS Initial chest is reachable over navigation
+PASS Spawned chest body is outside world geometry
+PASS Wave reward adds a new chest
+PASS Unopened chest and queued reward caps prevent unbounded map clutter
+PASS Temporarily invalid player navigation keeps chest reward queued
+PASS Queued chest appears after safe navigation becomes available
+PASS Initial, repeated and deferred chest spawn suite passed
+PASS Weapon-or-upgrade chest reward and single-claim suite passed
+PASS Enemy outline shader is available and supported
+PASS Enemy outline shader has no compiler errors
+PASS Active enemy has independent outline component: Outline regression enemy
+PASS Enemy keeps original source materials: Outline regression enemy
+PASS Exactly one outline hull per source renderer: Outline regression enemy
+PASS Disabled Enemy logic (boss/explosive) retains active outline
+PASS Outline installation leaves shared source material unchanged
+PASS Repeated inventory refresh does not outline its own hull
+PASS Disabled source renderer disables matching hull
+PASS Boss model loads for skinned outline regression
+PASS Animated outline shares boss mesh, root and bones
+PASS Disabling outline immediately hides owned hulls
+PASS Disabling outline immediately hides owned hulls
+PASS Disabled enemy AI retains a visible independent outline
+PASS Level-up shop still opens and completes its reveal with the stage active
+PASS Level-up shop collects only its pending animated drops
+PASS B shop keeps general upgrades separate from chest weapon loot
+PASS B shop keeps general upgrades separate from chest weapon loot
+PASS B shop keeps general upgrades separate from chest weapon loot
+PASS Manual B shop path remains available after slide and chest interactions
+PASS Manual B opening still leaves ground points untouched
+PASS No runtime errors in slide, chest and B-shop integration

@@ -1,0 +1,20 @@
+PASS Stage starts with one reachable chest before the first wave
+PASS Initial chest is unopened and has possible loot
+PASS Initial chest is reachable over navigation
+PASS Spawned chest body is outside world geometry
+PASS Wave reward adds a new chest
+PASS Unopened chest and queued reward caps prevent unbounded map clutter
+PASS Temporarily invalid player navigation keeps chest reward queued
+PASS Queued chest appears after safe navigation becomes available
+PASS Updated one-start, three-active and one-queued chest limits pass real navigation checks
+PASS Clearing wave three no longer awards a chest
+PASS Clearing wave four awards exactly one chest
+PASS Newly spawned chest starts its model appearance animation
+PASS Only the visible model grows into place during appearance
+PASS Chest placement and collider stay fixed throughout the effect
+PASS Appearance includes a particle burst and expanding gold ring
+PASS Shop pause also freezes the spawn effect
+PASS Appearance effect finishes and disables its update
+PASS Model restores its exact authored scale after the pop animation
+PASS Temporary rings, sparks and flash lights are cleaned up
+PASS Chest Start cannot replay an already completed appearance effect

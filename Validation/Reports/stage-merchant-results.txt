@@ -1,0 +1,32 @@
+PASS Class starts with its assigned gun / Base
+PASS Class receives exactly one ranged weapon / Base
+PASS Reapplying class never strips purchased equipment / Base
+PASS Class starts with its assigned gun / Ninja
+PASS Class receives exactly one ranged weapon / Ninja
+PASS Reapplying class never strips purchased equipment / Ninja
+PASS Class starts with its assigned gun / Fisherman
+PASS Class receives exactly one ranged weapon / Fisherman
+PASS Reapplying class never strips purchased equipment / Fisherman
+PASS Weapons cannot be bought outside the merchant modal
+PASS Talking to butcher pauses play and opens his modal
+PASS Weapon purchase grants gun and deducts the exact price
+PASS Duplicate gun purchase is rejected without charging
+PASS Trader rejects weapons outside his catalog
+PASS Closing merchant restores play and clears modal state
+PASS Pimp offers three random eligible weapon upgrades
+PASS Pimp offers only weapon effects / 3.1
+PASS Pimp offers only weapon effects / 1.1
+PASS Pimp offers only weapon effects / 2.2
+PASS Pimp cards contain no duplicates
+PASS Pimp conversation opens in reach
+PASS Reopening Pimp keeps the same offers
+PASS Global upgrade catalog is available for rejection test
+PASS Pimp rejects actual global upgrade without charging or granting it
+PASS Forged weapon upgrade with a real offer ID cannot be purchased
+PASS Weapon upgrade purchase grants one stack and deducts exact price
+PASS Purchased weapon effect updates the corresponding weapon stats
+PASS Refreshed Pimp offer stays weapon-only / 0.1
+PASS Refreshed Pimp offer stays weapon-only / 2.2
+PASS Refreshed Pimp offer stays weapon-only / 2.1
+PASS Completed nonstacking weapon upgrade cannot be bought twice
+PASS Pimp refresh keeps the three-card limit

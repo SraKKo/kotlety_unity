@@ -22,9 +22,9 @@ public class DistrictCombat : MonoBehaviour {
  GUIStyle label;
  IEnumerator Start() {
   yield return null;
+  if(StageRunDirector.Active)yield break;
   var player=GameSession.Instance.player;
-  foreach(var kind in new[]{FoodKind.Schabowy,FoodKind.Chrupiaca,FoodKind.Mielony,FoodKind.Losos})player.Receive(kind);
-  player.Equip(FoodKind.Schabowy);
+  PlayerClassSelection.Apply(player);
   player.pierogi=3;
   ready=true;
  }

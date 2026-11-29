@@ -1,0 +1,79 @@
+PASS Real upgrade catalog loads
+PASS debug 1 tops up only stats and respects limits / 7.3
+PASS debug 1 tops up only stats and respects limits / 5.6
+PASS debug 1 tops up only stats and respects limits / 2.2
+PASS debug 1 tops up only stats and respects limits / 2.1
+PASS debug 1 tops up only stats and respects limits / 5.4
+PASS debug 1 tops up only stats and respects limits / 6.2
+PASS debug 1 tops up only stats and respects limits / 5.1
+PASS debug 1 tops up only stats and respects limits / 5.7
+PASS debug 1 tops up only stats and respects limits / 6.1
+PASS debug 1 tops up only stats and respects limits / 5.3
+PASS debug 1 tops up only stats and respects limits / 5.2
+PASS debug 1 tops up only stats and respects limits / 4.1
+PASS debug 1 tops up only stats and respects limits / 7.1
+PASS debug 1 tops up only stats and respects limits / 3.1
+PASS debug 1 tops up only stats and respects limits / 0.1
+PASS debug 1 tops up only stats and respects limits / 7.4
+PASS debug 1 tops up only stats and respects limits / 1.1
+PASS debug 1 tops up only stats and respects limits / 7.2
+PASS debug 1 tops up only stats and respects limits / 5.5
+PASS Five stacks update real HP, attack speed and projectile count
+PASS Stat preset does not give weapons
+PASS Repeating debug 1 does not stack stats again
+PASS debug 1 preserves a stat already above five
+PASS debug 2 unlocks every ranged weapon
+PASS Weapon preset preserves equipped item and does not grant upgrades or consumables
+PASS Repeating debug 2 keeps equipment stable
+PASS debug 3 unlocks every catalog upgrade / 7.3
+PASS debug 3 unlocks every catalog upgrade / 5.6
+PASS debug 3 unlocks every catalog upgrade / 2.2
+PASS debug 3 unlocks every catalog upgrade / 2.1
+PASS debug 3 unlocks every catalog upgrade / 5.4
+PASS debug 3 unlocks every catalog upgrade / 6.2
+PASS debug 3 unlocks every catalog upgrade / 5.1
+PASS debug 3 unlocks every catalog upgrade / 5.7
+PASS debug 3 unlocks every catalog upgrade / 6.1
+PASS debug 3 unlocks every catalog upgrade / 5.3
+PASS debug 3 unlocks every catalog upgrade / 5.2
+PASS debug 3 unlocks every catalog upgrade / 4.1
+PASS debug 3 unlocks every catalog upgrade / 7.1
+PASS debug 3 unlocks every catalog upgrade / 3.1
+PASS debug 3 unlocks every catalog upgrade / 0.1
+PASS debug 3 unlocks every catalog upgrade / 7.4
+PASS debug 3 unlocks every catalog upgrade / 1.1
+PASS debug 3 unlocks every catalog upgrade / 7.2
+PASS debug 3 unlocks every catalog upgrade / 5.5
+PASS All-upgrade preset preserves existing higher stat levels
+PASS Weapon upgrades affect actual weapon-specific stats
+PASS Repeating debug 3 does not add duplicate upgrade stacks
+PASS Invalid preset syntax has no gameplay effect / debug
+PASS Invalid preset syntax has no gameplay effect / debug 0
+PASS Invalid preset syntax has no gameplay effect / debug 4
+PASS Invalid preset syntax has no gameplay effect / debug -1
+PASS Invalid preset syntax has no gameplay effect / debug 1 5
+PASS Invalid preset syntax has no gameplay effect / debug banana
+PASS Console help documents all three presets
+PASS Existing list command still works
+PASS Existing give command still works
+PASS Presets do not mutate shared upgrade definitions / 7.3
+PASS Presets do not mutate shared upgrade definitions / 5.6
+PASS Presets do not mutate shared upgrade definitions / 2.2
+PASS Presets do not mutate shared upgrade definitions / 2.1
+PASS Presets do not mutate shared upgrade definitions / 5.4
+PASS Presets do not mutate shared upgrade definitions / 6.2
+PASS Presets do not mutate shared upgrade definitions / 5.1
+PASS Presets do not mutate shared upgrade definitions / 5.7
+PASS Presets do not mutate shared upgrade definitions / 6.1
+PASS Presets do not mutate shared upgrade definitions / 5.3
+PASS Presets do not mutate shared upgrade definitions / 5.2
+PASS Presets do not mutate shared upgrade definitions / 4.1
+PASS Presets do not mutate shared upgrade definitions / 7.1
+PASS Presets do not mutate shared upgrade definitions / 3.1
+PASS Presets do not mutate shared upgrade definitions / 0.1
+PASS Presets do not mutate shared upgrade definitions / 7.4
+PASS Presets do not mutate shared upgrade definitions / 1.1
+PASS Presets do not mutate shared upgrade definitions / 7.2
+PASS Presets do not mutate shared upgrade definitions / 5.5
+PASS Presets reject missing active player safely
+PASS All-upgrade preset keeps weapon unlocks separate from debug 2

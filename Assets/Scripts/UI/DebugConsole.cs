@@ -5,7 +5,7 @@ namespace RetyKotlety {
 public class DebugConsole : MonoBehaviour {
  GameSession session;string input="";readonly List<string> lines=new List<string>();Vector2 scroll;bool focus;
  GUIStyle text,field;UpgradeDefinition[] definitions;
- void Awake(){session=GetComponent<GameSession>();definitions=Resources.LoadAll<UpgradeDefinition>("Upgrades");Array.Sort(definitions,(a,b)=>string.CompareOrdinal(a.id,b.id));Print("Konsola gotowa. help / list / give 1.1 / clear");}
+ void Awake(){session=GetComponent<GameSession>();definitions=Resources.LoadAll<UpgradeDefinition>("Upgrades");Array.Sort(definitions,(a,b)=>string.CompareOrdinal(a.id,b.id));Print("Konsola gotowa. debug 1: statystyki x5 / debug 2: bronie / debug 3: ulepszenia / help");}
  void Update(){
   if(!session||session.menuScene||session.won)return;
   bool toggle=Input.GetKeyDown(KeyCode.BackQuote)||Input.inputString.Contains("§")||Input.inputString.Contains("~");
@@ -20,8 +20,13 @@ public class DebugConsole : MonoBehaviour {
   var parts=command.Trim().Split(new[]{' ','\t'},StringSplitOptions.RemoveEmptyEntries);if(parts.Length==0)return "";
   string verb=parts[0].ToLowerInvariant();
   if(verb=="clear"&&parts.Length==1){lines.Clear();return "";}
-  if(verb=="help"&&parts.Length==1)return "give <id> [liczba] - nadaj ulepszenie | give <bron> - nadaj bron (schabowy, chrupiaca, mielony, losos) | list - lista ID | clear - wyczysc | § / ~ / Esc - zamknij";
+  if(verb=="help"&&parts.Length==1)return "debug 1 - statystyki do x5 | debug 2 - wszystkie bronie | debug 3 - kazde ulepszenie przynajmniej x1 | give <id> [liczba] - nadaj ulepszenie | give <bron> - nadaj bron (schabowy, chrupiaca, mielony, losos) | list - lista ID | clear - wyczysc | § / ~ / Esc - zamknij";
   if(verb=="list"&&parts.Length==1){var result=new List<string>();foreach(var definition in definitions)result.Add(definition.id+"  "+definition.title+(definition.stackable?" [STACK]":""));return string.Join("\n",result);}
+  if(verb=="debug"){
+   if(parts.Length!=2||(parts[1]!="1"&&parts[1]!="2"&&parts[1]!="3"))return "Uzycie: debug 1 (statystyki x5), debug 2 (bronie), debug 3 (wszystkie ulepszenia).";
+   if(!session||!session.player)return "Brak aktywnego gracza.";
+   return ApplyPreset(parts[1]);
+  }
   if(verb!="give"||(parts.Length!=2&&parts.Length!=3))return "Nieznana komenda lub argumenty. Wpisz help.";
   if(!session||!session.player)return "Brak aktywnego gracza.";
   int amount=1;if(parts.Length==3&&(!int.TryParse(parts[2],out amount)||amount<1||amount>100))return "Liczba musi byc calkowita od 1 do 100.";
@@ -33,6 +38,26 @@ public class DebugConsole : MonoBehaviour {
   int granted=0;for(int i=0;i<amount;i++){if(!upgrades.Grant(found))break;granted++;}
   if(granted==0)return "Masz juz ulepszenie "+found.id+" lub osiagnieto limit.";
   if(!found.IsGlobal)session.player.Receive(found.Weapon);return "Dodano "+found.id+": "+found.title+" +"+granted+" (razem x"+upgrades.Count(found)+"). Sprawdz build pod Tab.";
+ }
+ string ApplyPreset(string preset){
+  var player=session.player;
+  if(preset=="2"){
+   var selected=player.weapon;int granted=0;
+   foreach(var weapon in new[]{FoodKind.Schabowy,FoodKind.Chrupiaca,FoodKind.Mielony,FoodKind.Losos}){
+    if(StageMerchant.Owns(player,weapon))continue;
+    player.Receive(weapon);granted++;
+   }
+   player.Equip(selected);
+   return "Wszystkie bronie odblokowane (nowe: "+granted+"). Wybierz 1-4 lub V: patelnia.";
+  }
+  var upgrades=player.GetComponent<PlayerUpgrades>();if(!upgrades)upgrades=player.gameObject.AddComponent<PlayerUpgrades>();
+  int target=preset=="1"?5:1;int stacks=0;var visited=new HashSet<string>();
+  foreach(var definition in definitions){
+   if(!definition||string.IsNullOrEmpty(definition.id)||!visited.Add(definition.id)||preset=="1"&&!definition.IsGlobal)continue;
+   // Top up to a target rather than adding again; Grant enforces normal item limits.
+   while(upgrades.Count(definition)<target&&upgrades.Grant(definition))stacks++;
+  }
+  return preset=="1"?"Statystyki do x5; pojedyncze efekty do ich limitu. Dodano stosow: "+stacks+". Tab: build.":"Wszystkie ulepszenia odblokowane (dodane stosy: "+stacks+"). Bronie: debug 2. Tab: build.";
  }
  void Submit(){
   string command=input.Trim();if(command.Length==0){focus=true;return;}

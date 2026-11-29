@@ -8,7 +8,9 @@ public class Enemy : MonoBehaviour {
  EliteAreaAttack eliteAttack;
  bool horde;
  int xpReward, pointReward;
- float contactDamage=20;
+ float contactDamage=20,stageDamageMultiplier=1;
+ public event System.Action<Enemy> Died;
+ public void ScaleStageDamage(float multiplier){stageDamageMultiplier=Mathf.Max(1,multiplier);contactDamage*=stageDamageMultiplier;}
  public void ConfigureHorde(int wave,bool elite){
   horde=true;
   sightRange=110;
@@ -32,7 +34,7 @@ public class Enemy : MonoBehaviour {
  public float SpeedMultiplier=>Time.time<slowUntil?slowMultiplier:1;
  public void ApplySlow(float multiplier,float duration){if(duration<=0)return;if(Time.time>=slowUntil)slowMultiplier=1;slowMultiplier=Mathf.Min(slowMultiplier,Mathf.Clamp(multiplier,.1f,1));slowUntil=Mathf.Max(slowUntil,Time.time+duration);}
  NavMeshAgent agent; float cooldown,pullTimer; Animation legacy;
- void Awake(){agent=GetComponent<NavMeshAgent>();}
+ void Awake(){agent=GetComponent<NavMeshAgent>();EnemyOutline.Install(this);}
  void Start(){if(shooting)RangedSkeletonVisual.Install(this);if(!dummy&&!agent.enabled)agent.enabled=true;agent.speed=shooting?2:6;agent.angularSpeed=360;agent.stoppingDistance=shooting?12:1.8f;agent.updateRotation=false;legacy=shooting?null:WeaponPresentation.FindAnimation(gameObject,"walking");if(shooting){if(!horde)health=120;attackRange=18;}if(eliteAttack)attackRange=eliteAttack.Range;}
  void Update(){var g=GameSession.Instance;if(!g||g.paused||!g.player||health<=0||dummy||IsAirborne)return;agent.speed=(shooting?2:6)*SpeedMultiplier;float dt=Time.deltaTime;cooldown-=dt;pullTimer-=dt;if(pullTimer>0)return;
   var target=g.player;float distance=Vector3.Distance(transform.position,target.transform.position);
@@ -44,7 +46,7 @@ public class Enemy : MonoBehaviour {
   agent.isStopped=true;Vector3 dir=target.transform.position-transform.position;dir.y=0;Face(dir,dt);
   Animate("attack");if(cooldown>0)return;cooldown=shooting?2:1;
   if(eliteAttack){cooldown=eliteAttack.Cooldown;eliteAttack.Begin(target);return;}
-  if(shooting){var visual=GetComponent<RangedSkeletonVisual>();if(visual)visual.Fire();Projectile.Spawn(origin+aim.normalized*.7f,aim.normalized,20,horde?12:50,0,true,g.tomatoModel,gameObject);}else target.Damage(contactDamage);
+  if(shooting){var visual=GetComponent<RangedSkeletonVisual>();if(visual)visual.Fire();Projectile.Spawn(origin+aim.normalized*.7f,aim.normalized,20,horde?12*stageDamageMultiplier:50,0,true,g.tomatoModel,gameObject);}else target.Damage(contactDamage);
  }
  void Face(Vector3 direction,float dt){direction.y=0;if(direction.sqrMagnitude>.001f){var facing=Quaternion.LookRotation(direction);if(!shooting)facing*=Quaternion.Euler(0,180,0);transform.rotation=Quaternion.Slerp(transform.rotation,facing,dt*7.5f);}}
  void Animate(string key){if(!legacy)return;foreach(AnimationState state in legacy){if(state.name.ToLowerInvariant().Contains(key)&&!legacy.IsPlaying(state.name)){state.wrapMode=key=="idle"||key=="walking"?WrapMode.Loop:WrapMode.Once;legacy.CrossFade(state.name,.15f);break;}}}
@@ -54,7 +56,7 @@ public class Enemy : MonoBehaviour {
   if(health<=0||amount<=0)return;float applied=Mathf.Min(health,amount);health-=applied;
   DamageNumber.Show(GetEntityId(),applied,point+Vector3.up*.4f);Effect.Emit(point,normal,melee?ImpactEffect.Pan:ImpactEffect.Food);
   if(health<=0){if(!dummy&&GameSession.Instance&&GameSession.Instance.player){var progression=GameSession.Instance.player.GetComponent<PlayerProgression>();if(progression){if(horde)progression.RewardKill(transform.position,xpReward,pointReward);else progression.RewardKill(transform.position,shooting);}}
-   Effect.Emit(transform.position+Vector3.up,Vector3.up,ImpactEffect.Death);if(!launch||!launch.Batted)Destroy(gameObject);}
+   Died?.Invoke(this);Effect.Emit(transform.position+Vector3.up,Vector3.up,ImpactEffect.Death);if(!launch||!launch.Batted)Destroy(gameObject);}
  }
 }
 }

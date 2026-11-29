@@ -1,0 +1,4 @@
+PASS Unity 6000.6.8f1 full source compilation
+PASS 75 runtime C# files compiled
+PASS 25 editor C# files compiled
+PASS zero compiler errors; zero compiler warnings

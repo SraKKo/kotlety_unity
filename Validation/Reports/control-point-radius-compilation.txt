@@ -1,0 +1,3 @@
+PASS Unity 6000.6.8f1: 73 runtime files, 20 editor files compiled
+Compiler diagnostics: 0
+Capture radius 7m, diameter 14m; ring and capture share the same radius; minimum beacon spacing 16m

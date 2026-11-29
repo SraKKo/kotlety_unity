@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour {
  public Camera view; public Transform hand; public GameObject pan,schabowy,chrupiaca;
  public WeaponPresentation weapons; public HookHand hookHand; public SausageRope rope;
  PlayerUpgrades stats;
+ PlayerStageBuffs stageBuffs;
  public float MaxHealth=>100+(stats?stats.BonusHealth:0);
  public void RestoreHealth(float amount){if(health>0 && amount>0)health=Mathf.Min(MaxHealth,health+amount);}
  public float health=100,fuel; public int pierogi; public bool canFly,hasSchabowy,hasChrupiaca,hasMielony,hasLosos;
@@ -25,6 +26,8 @@ public class PlayerController : MonoBehaviour {
  public float standingHeight=1.7f,crouchingHeight=.9f;
  public Vector3 cameraRest=new Vector3(0,.73f,-.294f);
  public Vector3 velocity;
+ [SerializeField,HideInInspector] bool slideEnemyFilterActive,enemyLayerWasExcluded;
+ const int EnemyLayerMask=1<<9;
  CharacterController controller; Vector3 moveInput,wallNormal,groundNormal=Vector3.up,hookPoint;
  Quaternion cameraRotation; Enemy hookedEnemy; float pitch,hookCooldown,ropeLength;
  float shakeAge,shakeDuration,shakeStrength;
@@ -36,11 +39,12 @@ public class PlayerController : MonoBehaviour {
  public bool IsSlamming=>motor!=null&&motor.Slamming;
  public int WallJumpsRemaining=>motor!=null?motor.WallJumpsRemaining:3;
  const int WorldMask=~((1<<8)|(1<<11));
- public bool IsFlying=>canFly&&fuel>0&&flightHeld&&controller&&!controller.isGrounded&&Time.time>=jetpackAvailableAt&&!IsDashing&&!IsSlamming&&GameSession.Instance&&!GameSession.Instance.paused;
+ public bool IsFlying=>((stageBuffs&&stageBuffs.InfiniteJetpack)||(canFly&&fuel>0))&&flightHeld&&controller&&!controller.isGrounded&&Time.time>=jetpackAvailableAt&&!IsDashing&&!IsSlamming&&GameSession.Instance&&!GameSession.Instance.paused;
  public bool Blocking=>weapon==FoodKind.Pan && weapons && weapons.Blocking;
  void Awake(){
   ConfigureSlam();
   if(!TryGetComponent(out stats))stats=gameObject.AddComponent<PlayerUpgrades>();
+  if(!TryGetComponent(out stageBuffs))stageBuffs=gameObject.AddComponent<PlayerStageBuffs>();
   if(!GetComponent<PlayerProgression>())gameObject.AddComponent<PlayerProgression>();
   if(!GetComponent<MovementUpgradeEffects>())gameObject.AddComponent<MovementUpgradeEffects>();
   controller=GetComponent<CharacterController>();if(!movement)movement=Resources.Load<MovementTuning>("Movement/ArenaMovement");if(!movement)movement=ScriptableObject.CreateInstance<MovementTuning>();motor=new ArenaMovementMotor(movement);
@@ -48,8 +52,10 @@ public class PlayerController : MonoBehaviour {
  void OnEnable(){
   ConfigureSlam();
   if(!stats)stats=GetComponent<PlayerUpgrades>();
+  if(!stageBuffs)stageBuffs=GetComponent<PlayerStageBuffs>();
   // Script reloads in the open editor can recreate non-serialized motor state.
   if(!controller)controller=GetComponent<CharacterController>();
+  SetSlideEnemyCollision(false);
   if(!movement)movement=Resources.Load<MovementTuning>("Movement/ArenaMovement");
   if(!movement)movement=ScriptableObject.CreateInstance<MovementTuning>();
   if(motor==null){motor=new ArenaMovementMotor(movement);motor.velocity=velocity;}
@@ -107,11 +113,14 @@ public class PlayerController : MonoBehaviour {
   bool jump=jumpQueued;
   if(jump&&(hooked||hookedEnemy)){ReleaseHook();velocity.y=Mathf.Max(velocity.y,movement.jumpSpeed*.5f);jump=false;}
   motor.velocity=velocity;
+  motor.MoveSpeedMultiplier=stageBuffs?stageBuffs.MoveSpeedMultiplier:1;
+  motor.JumpMultiplier=stageBuffs?stageBuffs.JumpMultiplier:1;
   var input=new ArenaMoveInput{wish=transform.TransformDirection(moveInput),forward=transform.forward,jump=jump,dash=dashQueued,slidePressed=slidePressedQueued,slideHeld=slideHeld};
   bool groundedBeforeMove=controller.isGrounded;
   motor.Step(input,new ArenaMoveContact{grounded=groundedBeforeMove,wall=freshWall,wallNormal=wallNormal,groundNormal=groundNormal,height=transform.position.y+controller.center.y-controller.height*.5f},dt);
   jumpQueued=dashQueued=slidePressedQueued=false;
   velocity=motor.velocity;sliding=motor.Sliding;
+  SetSlideEnemyCollision(sliding);
   if(motor.DashStarted||motor.Slamming){if(hooked||hookedEnemy)ReleaseHook();}
   if(motor.Jumped){jetpackAvailableAt=Time.time+.18f;game.Sound(game.jumpSound,transform.position);lastWallContact=float.NegativeInfinity;}
   if(motor.SlamLanded){
@@ -125,7 +134,7 @@ public class PlayerController : MonoBehaviour {
    landingKick=Mathf.Lerp(.07f,.16f,impact.Power);
   }
   TryHeight(sliding?crouchingHeight:standingHeight);
-  if(IsFlying){velocity.y=Mathf.MoveTowards(velocity.y,6,48*dt);fuel=Mathf.Max(0,fuel-30*dt);}
+  if(IsFlying){velocity.y=Mathf.MoveTowards(velocity.y,6,48*dt);if(!stageBuffs||!stageBuffs.InfiniteJetpack)fuel=Mathf.Max(0,fuel-30*dt);}
   if(hooked){
    if(Input.GetKey(KeyCode.R))ropeLength=Mathf.Max(2,ropeLength-15*dt);
    var offset=transform.position-hookPoint;float distance=offset.magnitude;
@@ -176,7 +185,22 @@ public class PlayerController : MonoBehaviour {
   float drop=Mathf.Clamp(hit.distance-.2f+controller.skinWidth,0,.45f);
   return drop>0?controller.Move(Vector3.down*drop):CollisionFlags.None;
  }
+ // A controller-local layer override keeps enemy contacts intact for every other actor.
+ void SetSlideEnemyCollision(bool ignore){
+  if(!controller)return;
+  if(ignore){
+   if(slideEnemyFilterActive)return;
+   enemyLayerWasExcluded=(controller.excludeLayers.value&EnemyLayerMask)!=0;
+   controller.excludeLayers=controller.excludeLayers.value|EnemyLayerMask;
+   slideEnemyFilterActive=true;
+  }else if(slideEnemyFilterActive){
+   int mask=controller.excludeLayers.value;
+   controller.excludeLayers=enemyLayerWasExcluded?mask|EnemyLayerMask:mask&~EnemyLayerMask;
+   slideEnemyFilterActive=false;
+  }
+ }
  void OnControllerColliderHit(ControllerColliderHit hit){
+  if(slideEnemyFilterActive&&hit.gameObject.layer==9)return;
   if(hit.normal.y>.5f)groundNormal=hit.normal;
   else if(Mathf.Abs(hit.normal.y)<.2f&&Vector3.Dot(hit.moveDirection,hit.normal)<-.001f){wallNormal=hit.normal;lastWallContact=Time.fixedTime;motor?.HitWall(hit.normal);}
  }
@@ -186,11 +210,12 @@ public class PlayerController : MonoBehaviour {
  void CycleWeapon(int step){int current=System.Array.IndexOf(WeaponOrder,weapon);for(int i=1;i<=WeaponOrder.Length;i++){var next=WeaponOrder[(current+step*i+WeaponOrder.Length*2)%WeaponOrder.Length];if(next==FoodKind.Pan||next==FoodKind.Schabowy&&hasSchabowy||next==FoodKind.Chrupiaca&&hasChrupiaca||next==FoodKind.Mielony&&hasMielony||next==FoodKind.Losos&&hasLosos){Equip(next);return;}}}
  public void Equip(FoodKind kind){weapon=kind;if(weapons)weapons.Equip(kind);else{if(pan)pan.SetActive(kind==FoodKind.Pan);if(schabowy)schabowy.SetActive(kind==FoodKind.Schabowy);if(chrupiaca)chrupiaca.SetActive(kind==FoodKind.Chrupiaca);}}
  public void Receive(FoodKind kind){switch(kind){case FoodKind.Pan:Equip(kind);break;case FoodKind.Schabowy:hasSchabowy=true;Equip(kind);break;case FoodKind.Mielony:hasMielony=true;Equip(kind);break;case FoodKind.Losos:hasLosos=true;Equip(kind);break;case FoodKind.Chrupiaca:hasChrupiaca=true;Equip(kind);break;case FoodKind.Pierog:pierogi++;break;case FoodKind.Jetpack:canFly=true;fuel=100;break;}}
- void Interact(){pickupHint="";if(Physics.Raycast(view.transform.position,view.transform.forward,out var hit,4,WorldMask,QueryTriggerInteraction.Collide)){var chest=hit.collider.GetComponentInParent<UpgradeChest>();if(chest){pickupHint=chest.CanOpen?"F — Otworz skrzynie ulepszen":chest.opened?"Skrzynia otwarta":"Brak nowych ulepszen";if(chest.CanOpen&&Input.GetKeyDown(KeyCode.F))chest.Open(this);return;}var pickup=hit.collider.GetComponentInParent<Pickup>();if(pickup){pickupHint="F — "+pickup.kind;if(Input.GetKeyDown(KeyCode.F)){Receive(pickup.kind);Destroy(pickup.gameObject);}}}}
+ void Interact(){pickupHint="";if(Physics.Raycast(view.transform.position,view.transform.forward,out var hit,4,WorldMask,QueryTriggerInteraction.Collide)){var chest=hit.collider.GetComponentInParent<UpgradeChest>();if(chest){pickupHint=chest.CanOpen?"F — Otworz skrzynie":chest.opened?"Skrzynia otwarta":"Brak dostępnych nagród";if(chest.CanOpen&&Input.GetKeyDown(KeyCode.F))chest.Open(this);return;}var pickup=hit.collider.GetComponentInParent<Pickup>();if(pickup){pickupHint="F — "+pickup.kind;if(Input.GetKeyDown(KeyCode.F)){Receive(pickup.kind);Destroy(pickup.gameObject);}}}}
  public void Heal(){if(pierogi<=0||health>=MaxHealth)return;pierogi--;RestoreHealth(20);var g=GameSession.Instance;if(g)g.Sound(g.healSound,transform.position);}
  public void Damage(float amount){health=Mathf.Max(0,health-amount);if(health<=0)SceneManager.LoadScene(SceneManager.GetActiveScene().name);}
  System.Collections.IEnumerator pendingBurst;
- void OnDisable(){if(pendingBurst!=null){StopCoroutine(pendingBurst);pendingBurst=null;}}
+ void OnDisable(){SetSlideEnemyCollision(false);if(pendingBurst!=null){StopCoroutine(pendingBurst);pendingBurst=null;}}
+ void OnDestroy(){SetSlideEnemyCollision(false);}
  void AttackImpact(){
   var game=GameSession.Instance;if(!game||game.paused){jumpQueued=dashQueued=slidePressedQueued=flightHeld=false;motor?.ClearJumpBuffer();return;}
   if(weapon==FoodKind.Pan){

@@ -20,7 +20,7 @@ public class LevelShop : MonoBehaviour {
  public bool ReadyToTrade => session && session.shopOpen && !gathering && Time.unscaledTime - revealStarted >= RevealDuration && Time.unscaledTime - cardsStarted >= .45f;
  PlayerProgression Progression=>session&&session.player?session.player.GetComponent<PlayerProgression>():null;
  void Awake(){session=GetComponent<GameSession>();catalog=Array.FindAll(Resources.LoadAll<UpgradeDefinition>("Upgrades"),d=>d&&d.IsShopUpgrade);Array.Sort(catalog,(a,b)=>string.CompareOrdinal(a.id,b.id));}
- bool CanOpen=>session&&!session.menuScene&&!session.won&&!session.paused&&!session.upgradeOpen&&!session.buildOpen&&!session.debugOpen&&Time.frameCount!=session.modalClosedFrame;
+ bool CanOpen=>session&&!session.menuScene&&!session.won&&!session.paused&&!session.upgradeOpen&&!session.buildOpen&&!session.debugOpen&&!session.merchantOpen&&Time.frameCount!=session.modalClosedFrame;
  void Update() {
   if(!session)return;
   if(session.shopOpen) {
@@ -137,7 +137,7 @@ public class LevelShop : MonoBehaviour {
     GUI.depth=-20;float scale=GameHud.HudScale;hudText.fontSize=Mathf.RoundToInt(15*scale);var bar=new Rect(640-230*scale,20,460*scale,66*scale);Panel(bar,new Color(.03f,.04f,.06f,.85f));
     GUI.Label(new Rect(bar.x+10*scale,bar.y+3*scale,bar.width-20*scale,25*scale),"LV "+state.Level+"   XP "+state.Experience+" / "+state.ExperienceRequired+"   PKT "+state.Points,hudText);
     Panel(new Rect(bar.x+10*scale,bar.y+30*scale,bar.width-20*scale,5*scale),new Color(.2f,.22f,.25f));Panel(new Rect(bar.x+10*scale,bar.y+30*scale,(bar.width-20*scale)*state.Experience/state.ExperienceRequired,5*scale),new Color(.3f,.85f,1));
-    GUI.Label(new Rect(bar.x+10*scale,bar.y+38*scale,bar.width-20*scale,22*scale),state.ShopUnlocked?"B: sklep":"Awans odblokuje sklep",hudText);
+    GUI.Label(new Rect(bar.x+10*scale,bar.y+38*scale,bar.width-20*scale,22*scale),state.ShopUnlocked?(StageRunDirector.Active?"B: sklep / F: handel z NPC":"B: sklep"):"Awans odblokuje sklep",hudText);
    }
   }else if(gathering) {
    GUI.depth = -70;

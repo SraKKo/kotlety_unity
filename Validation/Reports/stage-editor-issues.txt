@@ -1,0 +1,22 @@
+ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+System.Collections.Generic.List`1[T].get_Item (System.Int32 index) (at <2bdc0b2cb99347f4b2a172256836a5e9>:0)
+UnityEditor.Search.SearchDatabase+<EnumerateAll>d__78.MoveNext () (at <14f8b2c7d4a2403badcc57c76ca902a3>:0)
+System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) (at <6bde52aea2b5439b9db9b3d84de5cc1b>:0)
+System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) (at <6bde52aea2b5439b9db9b3d84de5cc1b>:0)
+UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () (at <14f8b2c7d4a2403badcc57c76ca902a3>:0)
+UnityEditor.Search.SearchInit.IndexationOnStartup () (at <14f8b2c7d4a2403badcc57c76ca902a3>:0)
+UnityEditor.EditorApplication.Internal_CallDelayFunctions () (at <7d61c464f7644eb28141e906ab9c21ba>:0)
+UnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)
+
+ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+System.Collections.Generic.List`1[T].get_Item (System.Int32 index) (at <2bdc0b2cb99347f4b2a172256836a5e9>:0)
+UnityEditor.Search.SearchDatabase+<EnumerateAll>d__78.MoveNext () (at <14f8b2c7d4a2403badcc57c76ca902a3>:0)
+System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) (at <6bde52aea2b5439b9db9b3d84de5cc1b>:0)
+System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) (at <6bde52aea2b5439b9db9b3d84de5cc1b>:0)
+UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () (at <14f8b2c7d4a2403badcc57c76ca902a3>:0)
+UnityEditor.Search.SearchInit.IndexationOnStartup () (at <14f8b2c7d4a2403badcc57c76ca902a3>:0)
+UnityEditor.EditorApplication.Internal_CallDelayFunctions () (at <7d61c464f7644eb28141e906ab9c21ba>:0)
+UnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)
+

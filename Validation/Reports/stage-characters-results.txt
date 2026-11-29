@@ -1,0 +1,36 @@
+PASS Resource Butcher
+INFO Butcher clips=Armature|walk:0,9333334, Armature|idle:2, Armature|death:1, Armature|attack:0,2333333
+PASS Original skeletal clips imported as legacy Butcher
+PASS Visual create Butcher
+PASS Height and ground origin Butcher Center: (0.00, 0.90, 0.00), Extents: (0.33, 0.90, 0.20)
+PASS Textured visible materials Butcher
+PASS Idle walk attack playable Butcher
+PASS Animation state starts playing Butcher
+PASS Walk deforms original skeleton Butcher
+PASS Resource Pimp
+INFO Pimp clips=Armature|walk:0,8000001, Armature|idle:3,333333, Armature|death:0,2666667, Armature|attack:0,5
+PASS Original skeletal clips imported as legacy Pimp
+PASS Visual create Pimp
+PASS Height and ground origin Pimp Center: (2.20, 0.90, 0.00), Extents: (0.37, 0.90, 0.30)
+PASS Textured visible materials Pimp
+PASS Idle walk attack playable Pimp
+PASS Animation state starts playing Pimp
+PASS Walk deforms original skeleton Pimp
+PASS Resource Trashy
+INFO Trashy clips=trash_armature|walk:0,8000001, trash_armature|idle:1, trash_armature|death:0,2, trash_armature|attack:2
+PASS Original skeletal clips imported as legacy Trashy
+PASS Visual create Trashy
+PASS Height and ground origin Trashy Center: (4.40, 0.90, 0.00), Extents: (0.59, 0.90, 0.58)
+PASS Textured visible materials Trashy
+PASS Idle walk attack playable Trashy
+PASS Animation state starts playing Trashy
+PASS Walk deforms original skeleton Trashy
+PASS Resource MrPiggy
+INFO MrPiggy clips=piggy_armature|walk:0,8000001, piggy_armature|slam:2, piggy_armature|idle:3,333333, piggy_armature|guard:1,333333, piggy_armature|death:0,3333333, piggy_armature|attack:2
+PASS Original skeletal clips imported as legacy MrPiggy
+PASS Visual create MrPiggy
+PASS Height and ground origin MrPiggy Center: (6.60, 0.90, 0.00), Extents: (0.50, 0.90, 0.42)
+PASS Textured visible materials MrPiggy
+PASS Idle walk attack playable MrPiggy
+PASS Animation state starts playing MrPiggy
+PASS Walk deforms original skeleton MrPiggy

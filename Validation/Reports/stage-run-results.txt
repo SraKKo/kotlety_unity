@@ -1,0 +1,65 @@
+PASS Actual scene starts Base with Schabowy and no free extra guns
+PASS Legacy district director is disabled
+PASS Both reachable merchants spawn on the district
+PASS Merchant is reachable / Weapons
+PASS Merchant is reachable / Upgrades
+PASS Native merchant transaction and class regression suite passed
+PASS No control point can spawn before wave two
+PASS Time increases control point power / AttackSpeed
+PASS Control point power is capped / AttackSpeed
+PASS Time increases control point power / Damage
+PASS Control point power is capped / Damage
+PASS Time increases control point power / Mobility
+PASS Control point power is capped / Mobility
+PASS Time increases control point power / Economy
+PASS Control point power is capped / Economy
+PASS Temporary bonuses have bounded duration
+PASS Damage buff multiplies permanent upgrades and old attacks retain their snapshot
+PASS Blue capture affects weapon attack speed
+PASS Weaker repeat capture cannot erase a stronger active bonus
+PASS Purple capture grants speed, jump and fuel-free flight
+PASS Cleared player bonuses return all mobility stats to baseline
+PASS Stage snapshot restores active bonuses and remaining durations
+PASS Economy scales the kill's point drop and leaves XP and collection unchanged
+PASS Economy-adjusted currency is credited only on collection
+PASS Mobility increases actual motor speed without mutating shared tuning
+PASS Mobility increases actual motor jump velocity
+PASS Wave two creates an uncaptured Trashy control point
+PASS Capture requires time spent standing in its circle
+PASS Leaving the floor or circle decays capture progress
+PASS Holding the control point completes capture and grants a buff
+PASS A captured point cannot award its buff twice
+PASS Control point capture, economy and movement integration suite passed
+PASS Pause freezes remaining buff duration
+PASS Damage bonus expires back to baseline
+PASS First wave creates actual living enemies
+PASS First wave contains no control points
+PASS Wave enemy is on navigation / Strzelec
+PASS Wave enemy is on navigation / Patrol
+PASS Wave enemy is on navigation / Patrol
+PASS Wave enemy is on navigation / Patrol
+PASS Wave enemy is on navigation / Patrol
+PASS Second wave generates a reachable Trashy control point
+PASS Wave three includes an explosive enemy
+PASS Wave rewards retain weapon upgrade chests
+PASS Wave four includes area attack elites
+PASS Area elite displays its windup ring before impact
+PASS Blast hits a player within its warned radius
+PASS Vertical separation protects player from a floor blast
+PASS Boss Mr. Piggy appears after the stage waves
+PASS Boss attack creates visible ground telegraphs
+PASS Boss enters second phase below half health
+PASS Boss death opens a paused farm-or-next-stage choice
+PASS Choosing farming resumes the run
+PASS Farming advances past the boss wave
+PASS Reopening the exit choice does not skip or restart an active farming wave
+PASS Next stage loads the other authored map and increments the stage
+PASS Stage transition preserves currency, XP level and kills
+PASS Stage transition preserves owned and equipped weapons
+PASS Stage transition preserves all upgrade stacks
+PASS Stage transition preserves active temporary mobility bonus
+PASS Stage transition restores 30 health
+PASS Both merchants spawn on the second map
+PASS Legacy arena wave director stays disabled
+PASS Starting a new run clears pending stage state
+PASS No runtime errors in the integrated stage run

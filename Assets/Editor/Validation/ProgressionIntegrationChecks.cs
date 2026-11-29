@@ -71,9 +71,9 @@ public static class ProgressionIntegrationChecks {
    Check(groundPoints.All(p=>p.GetComponent<Renderer>().enabled)&&progression.State.Points==savedPoints,"Manual shop opening leaves ground points visible and uncredited");
    shop.Close();
    Check(groundPoints.All(p=>p&&!p.IsCollected)&&progression.State.Points==savedPoints,"Closing a manually opened shop cannot collect ground points");
-   var root=new GameObject("Progression test chest");var chest=root.AddComponent<UpgradeChest>();chest.reward=bread;chest.Open(player);
-   var cards=(UpgradeDefinition[])typeof(UpgradeChest).GetField("cards",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(chest);
-   Check(chest.opened&&chest.reward.IsWeaponUpgrade&&cards.All(d=>d&&d.IsWeaponUpgrade),"Chest rejects a legacy item reward and rolls only weapon upgrades");UnityEngine.Object.DestroyImmediate(root);
+   var root=new GameObject("Progression test chest");var chest=root.AddComponent<UpgradeChest>();chest.reward=bread;session.modalClosedFrame=-1;chest.Open(player);
+   var cards=(ChestLoot[])typeof(UpgradeChest).GetField("cards",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(chest);
+   Check(chest.opened&&chest.SelectedReward.IsValid&&cards.All(d=>d.IsValid&&(d.IsWeapon||d.Upgrade.IsWeaponUpgrade)),"Chest rejects a legacy global reward and rolls a new weapon or weapon upgrade");UnityEngine.Object.DestroyImmediate(root);
    Check(!session.upgradeOpen&&!session.paused,"Closing a chest does not leave a stuck modal pause");
    Check(errors.Count==0,"No runtime errors in progression integration checks");Finish(0);
   }catch(Exception exception){errors.Add(exception.ToString());Debug.LogException(exception);Finish(1);}

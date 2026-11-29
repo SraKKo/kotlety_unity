@@ -1,0 +1,31 @@
+PASS Fresh classless player can loot exactly four ranged weapons; pan is never a new weapon reward
+PASS Weapon upgrade pool is available
+PASS Eligible upgrade is a unique weapon effect / 2.2
+PASS Eligible upgrade is a unique weapon effect / 2.1
+PASS Eligible upgrade is a unique weapon effect / 4.1
+PASS Eligible upgrade is a unique weapon effect / 3.1
+PASS Eligible upgrade is a unique weapon effect / 0.1
+PASS Eligible upgrade is a unique weapon effect / 1.1
+PASS Every random chest reward comes from missing guns or eligible weapon upgrades, never globals
+PASS Chest chooses category near 50/50 independent of pool sizes / guns=1012
+PASS A caller other than the current player cannot open a chest
+PASS Shop modal blocks chest opening
+PASS Merchant modal blocks chest opening
+PASS Build modal blocks chest opening
+PASS Debug modal blocks chest opening
+PASS Authored forced weapon upgrade stays deterministic and pauses the chest modal
+PASS Reward cannot be claimed before roulette finishes
+PASS Claim cannot redirect a reward to a different current player
+PASS Upgrade claim grants one effect without unlocking a free related gun
+PASS Consumed chest cannot grant twice or be reopened
+PASS Claim releases only the chest modal and restores gameplay
+PASS Changing the public legacy field after opening cannot replace the frozen reward or grant a gun
+PASS Chest remains openable when only a missing gun is eligible
+PASS Gun branch contains only a new weapon, without an upgrade reward
+PASS Weapon claim grants exactly one missing gun and no upgrade
+PASS Already owned gun cannot be rolled again
+PASS All-guns-owned fallback selects only a weapon upgrade
+PASS Chest closes eligibility when neither category has a remaining reward
+PASS Legacy global reward is rejected and replaced by an eligible weapon upgrade
+PASS Roulette cards display only supported loot categories and icons
+PASS Closing a chest after Win cannot unpause the victory screen

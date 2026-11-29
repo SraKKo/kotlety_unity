@@ -1,0 +1,106 @@
+{
+  "Butcher": {
+    "source": "Hehe/JohnDoe.blend",
+    "texture": "Hehe/paintSkin03.png",
+    "animations": {
+      "attack": [
+        0.0,
+        7.0
+      ],
+      "death": [
+        0.0,
+        30.0
+      ],
+      "idle": [
+        0.0,
+        60.0
+      ],
+      "walk": [
+        0.0,
+        28.0
+      ]
+    },
+    "triangles": 572,
+    "bones": 21
+  },
+  "Pimp": {
+    "source": "Dizzy/pimp_4exp.blend",
+    "texture": "Dizzy/pimp_x512_i24.png",
+    "animations": {
+      "attack": [
+        0.0,
+        15.0
+      ],
+      "death": [
+        0.0,
+        8.0
+      ],
+      "idle": [
+        0.0,
+        100.0
+      ],
+      "walk": [
+        0.0,
+        24.0
+      ]
+    },
+    "triangles": 442,
+    "bones": 24
+  },
+  "Trashy": {
+    "source": "Mr_Trash/trash.blend",
+    "texture": "Mr_Trash/mr_trash_x256.png",
+    "animations": {
+      "attack": [
+        0.0,
+        60.0
+      ],
+      "death": [
+        0.0,
+        6.0
+      ],
+      "idle": [
+        0.0,
+        30.0
+      ],
+      "walk": [
+        0.0,
+        24.0
+      ]
+    },
+    "triangles": 187,
+    "bones": 13
+  },
+  "MrPiggy": {
+    "source": "mr_piggy/Piggy.blend",
+    "texture": "mr_piggy/mr_piggy_x256.png",
+    "animations": {
+      "attack": [
+        0.0,
+        60.0
+      ],
+      "death": [
+        0.0,
+        10.0
+      ],
+      "guard": [
+        0.0,
+        40.0
+      ],
+      "idle": [
+        0.0,
+        100.0
+      ],
+      "slam": [
+        0.0,
+        60.0
+      ],
+      "walk": [
+        0.0,
+        24.0
+      ]
+    },
+    "triangles": 508,
+    "bones": 19
+  }
+}

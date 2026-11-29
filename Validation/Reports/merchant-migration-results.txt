@@ -1,0 +1,28 @@
+PASS Stage installs merchant migration
+PASS Start discovers all four ButcherSpawn and four PimpSpawn objects in the real authored scene
+PASS Marker names match exact roles and Unity duplicate suffixes
+PASS 100 percent absence removes both merchants at the next migration
+PASS PimpSpawn marker (-36.99, 0.96, -22.44) floor (-36.99, 0.02, -22.44)
+PASS PimpSpawn marker (-53.51, 0.48, 60.85) floor (-53.51, 0.04, 60.85)
+PASS PimpSpawn marker (60.07, 0.94, 30.50) floor (60.07, 0.30, 30.50)
+PASS PimpSpawn marker (22.02, 0.73, 71.95) floor (22.02, 0.00, 71.95)
+PASS ButcherSpawn marker (-8.56, 0.98, 15.56) floor (-8.56, 0.24, 15.56)
+PASS ButcherSpawn marker (-62.37, 0.66, 23.48) floor (-62.37, 0.04, 23.48)
+PASS ButcherSpawn marker (-35.57, 8.97, 13.82) floor (-35.57, 8.64, 13.82)
+PASS ButcherSpawn marker (53.04, 0.78, 45.52) floor (53.04, 0.03, 45.52)
+PASS All eight authored marker locations fit a merchant body and have matching navigation
+PASS Zero absence spawns exactly one merchant per role
+PASS NPC feet use the authored marker floor without mirroring or changing X/Z
+PASS Repeated wave and odd waves keep current merchants instead of rerolling
+PASS Next even wave relocates both roles to different points without duplicates
+PASS Independent 25 percent rolls allow both, neither, or either role alone
+PASS An absent cycle leaves no stale trader or collider
+PASS Absent merchants can return on a later even wave
+PASS Disabled authored Pimp markers do not fall back to an unrelated random position
+PASS Occupied authored points are skipped instead of spawning inside geometry
+PASS A previously blocked role returns once its authored points are clear
+PASS Paused shopping or gameplay cannot migrate merchants
+PASS Migration resumes after pause ends
+PASS Actual stage BeginWave invokes migration when starting every second wave
+PASS Migration preserves player equipment, upgrades and wallet
+PASS No runtime errors in merchant marker and migration integration

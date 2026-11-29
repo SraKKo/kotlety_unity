@@ -1,0 +1,16 @@
+PASS Regression runs with the stage director active
+PASS Level-up automatically opens and pauses the shop during a stage run
+PASS Opening the level-up shop acknowledges the pending notice
+PASS Level-up animation collects pending ground currency
+PASS Level-up collection and shop reveal finish while the game is paused
+PASS Level-up shop retains three offers
+PASS Level-up shop offers a general upgrade / 7.3
+PASS Level-up shop offers a general upgrade / 7.1
+PASS Level-up shop offers a general upgrade / 7.4
+PASS General upgrade can be purchased for its exact price
+PASS Manual B shop path remains available during a stage run
+PASS Manual shop opening does not gather currency from the ground
+PASS Merchant conversation postpones level-up shop without discarding it
+PASS Pending level-up shop opens after merchant conversation closes
+PASS Pimp weapon-only catalog, transactions, general-upgrade rejection and forged-offer rejection pass
+PASS No runtime errors in shop restoration checks

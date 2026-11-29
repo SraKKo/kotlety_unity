@@ -1,0 +1,9 @@
+PASS Trashy starts hovering above the ground
+PASS Model bobs gently within its hover range
+PASS Model slowly rotates over actual game frames
+PASS Capture anchor remains at ground level while the model floats
+PASS Ground ring keeps its 14m capture diameter and height
+PASS Shop or pause freezes hover and rotation
+PASS Enemy outline defaults to a thinner 2px stroke
+PASS Thinner outline shader compiles on the native graphics device
+PASS Renderer and shader both use the reduced outline width

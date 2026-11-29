@@ -18,7 +18,8 @@ public class ProgressionArenaWaves : MonoBehaviour {
  GUIStyle text;
  System.Collections.IEnumerator Start(){
   yield return null;
-  var player=GameSession.Instance.player;foreach(var kind in new[]{FoodKind.Schabowy,FoodKind.Chrupiaca,FoodKind.Mielony,FoodKind.Losos})player.Receive(kind);player.Equip(FoodKind.Schabowy);
+  if(StageRunDirector.Active)yield break;
+  var player=GameSession.Instance.player;PlayerClassSelection.Apply(player);
   nextWave=Time.time+8;ready=true;
  }
  void Update(){
